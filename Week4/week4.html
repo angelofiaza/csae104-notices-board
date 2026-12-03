@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Notices</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <section id="splash" class="splash">
+    <img src="image/rislogo.png" alt="RIS logo">
+    <h1>Rosario Integrated School</h1>
+    <div class="loader"></div>
+  </section>
+
+  <header>
+    <img src="image/rislogo.png" alt="RIS logo">
+    <h1>Rosario Integrated School</h1>
+
+    <div class="user">
+      <span id="welcomeText"></span>
+      <button id="openLogin" type="button">Log in</button>
+      <button id="logout" type="button" class="hidden">Log out</button>
+      <button id="themeToggle" type="button">Dark</button>
+    </div>
+
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#notices">Notices</a></li>
+        <li><a href="#deadlines">Deadlines</a></li>
+        <li><a href="#submit">Post a notice</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="notices">
+      <h2>Campus Notices</h2>
+      <input id="search" type="search" class="search" placeholder="Search notices..." aria-label="Search notices">
+      <div id="list" class="notices"></div>
+      <p id="empty" class="hidden">No notices found.</p>
+    </section>
+
+    <section id="account" class="hidden">
+      <div id="login">
+        <form id="logForm" class="card">
+          <h2>Log in</h2>
+          <input name="email" type="email" placeholder="Email" required>
+          <input name="password" type="password" placeholder="Password" required>
+          <button>Log in</button>
+          <p id="logMsg" class="message"></p>
+          <a href="#" id="toRegister">Create an account</a>
+          <a href="#" class="closeAccount">Cancel</a>
+        </form>
+      </div>
+
+      <div id="register" class="hidden">
+        <form id="regForm" class="card">
+          <h2>Create account</h2>
+          <input name="name" placeholder="Name" required>
+          <input name="email" type="email" placeholder="Email" required>
+          <input name="password" type="password" placeholder="Password" required>
+          <input name="confirm" type="password" placeholder="Confirm password" required>
+          <button>Register</button>
+          <p id="regMsg" class="message"></p>
+          <a href="#" id="toLogin">I have an account</a>
+          <a href="#" class="closeAccount">Cancel</a>
+        </form>
+      </div>
+    </section>
+
+    <section id="submit">
+      <h2>Post a notice</h2>
+      <p id="loginPrompt">Please <a href="#" id="promptLogin">log in</a> to post a notice.</p>
+      <form id="postForm" class="hidden" action="#" method="post">
+        <p>
+          <label for="title">Title</label><br>
+          <input type="text" id="title" name="title" required maxlength="100">
+        </p>
+        <p>
+          <label for="category">Category</label><br>
+          <select id="category" name="category">
+            <option value="academic">Academic</option>
+            <option value="event">Event</option>
+            <option value="general">General</option>
+          </select>
+        </p>
+        <p>
+          <label for="date">Date</label><br>
+          <input type="date" id="date" name="date">
+        </p>
+        <p>
+          <label for="message">Message</label><br>
+          <textarea id="message" name="message" rows="4" required></textarea>
+        </p>
+        <p>
+          <label for="email">Your email</label><br>
+          <input type="email" id="email" name="email" required>
+        </p>
+        <button type="submit">Post notice</button>
+      </form>
+    </section>
+  </main>
+
+  <aside id="deadlines">
+    <h2>Upcoming deadlines</h2>
+    <table>
+      <caption>Key dates</caption>
+      <thead>
+        <tr><th scope="col">Activity</th><th scope="col">Date</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>STE Examination</td><td>23 December 2026</td></tr>
+        <tr><td>Sports Fest Registration</td><td>3 January 2027</td></tr>
+      </tbody>
+    </table>
+  </aside>
+
+  <footer>
+    <p>We Hone the Potentials of Our Learners — Choose Excellence, Choose RIS</p>
+  </footer>
+
+  <script src="notices.js"></script>
+  <script src="appli.js"></script>
+</body>
+
+</html>
